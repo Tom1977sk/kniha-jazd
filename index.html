@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Kniha jázd</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kniha jázd">
+<meta name="theme-color" content="#0b0c10">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Kniha jázd</h1>
+  <button id="settingsBtn" class="icon-btn" aria-label="Nastavenia" type="button">⚙</button>
+</header>
+
+<main>
+  <section id="statusCard" class="card status-card">
+    <!-- Rendered by app.js -->
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>História jázd</h2>
+      <span id="tripCount" class="muted"></span>
+    </div>
+    <div id="history" class="history"></div>
+  </section>
+
+  <section class="actions">
+    <button id="exportBtn" class="btn btn-secondary">Exportovať / Odoslať e-mailom (CSV)</button>
+    <button id="clearBtn" class="btn btn-danger-outline">Vymazať históriu</button>
+  </section>
+</main>
+
+<!-- Modal: zadanie stavu km na konci jazdy -->
+<div id="kmModal" class="modal-overlay hidden">
+  <div class="modal">
+    <h3>Koniec jazdy</h3>
+    <div id="kmModalAddress" class="modal-address"></div>
+    <label for="kmInput">Stav tachometra (km)</label>
+    <input id="kmInput" type="number" inputmode="decimal" min="0" step="1" placeholder="napr. 128450">
+
+    <label for="purposeInput">Účel jazdy (nepovinné)</label>
+    <div id="purposeChips" class="chip-row"></div>
+    <input id="purposeInput" type="text" placeholder="napr. Pracovná cesta – necháte prázdne, ak doplníte neskôr">
+
+    <div class="modal-actions">
+      <button id="kmCancelBtn" class="btn btn-secondary">Zrušiť</button>
+      <button id="kmConfirmBtn" class="btn btn-primary">Uložiť jazdu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: nastavenia (obľúbené miesta + účely jázd) -->
+<div id="settingsModal" class="modal-overlay hidden">
+  <div class="modal">
+    <h3>Nastavenia</h3>
+
+    <h4>Obľúbené miesta</h4>
+    <p class="muted">Adresy na jedno klepnutie pri štarte/konci jazdy (funguje aj bez GPS).</p>
+    <div id="favList" class="fav-list"></div>
+    <button id="favAddBtn" class="btn btn-secondary" type="button">+ Pridať miesto</button>
+
+    <h4>Účely jázd</h4>
+    <p class="muted">Časté účely na jedno klepnutie pri ukončení jazdy.</p>
+    <div id="purposeList" class="fav-list"></div>
+    <button id="purposeAddBtn" class="btn btn-secondary" type="button">+ Pridať účel</button>
+
+    <div class="modal-actions">
+      <button id="settingsCancelBtn" class="btn btn-secondary" type="button">Zrušiť</button>
+      <button id="settingsSaveBtn" class="btn btn-primary" type="button">Uložiť</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
